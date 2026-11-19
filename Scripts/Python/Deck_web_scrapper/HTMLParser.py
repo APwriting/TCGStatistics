@@ -106,4 +106,76 @@ class HTMLParser:
 
         return decks
 
+
+
+    def parse_deck_page(self, html: str) -> dict:
+        """
+        Extract information from an individual deck page.
+        Use instead of "parse" for deck links found with parse_search_results.
+        
+        Args:
+        html: Raw HTML response.
+
+        Returns:
+        Dictionary containing available deck metadata.
+        """
+
+        if not html:
+            self.logger.warning("Received empty deck HTML.")
+            return {}
+
+        soup = BeautifulSoup(html, "html.parser")
+
+        deck_data = {
+            "deck_id": None,
+            "deck_name": None,
+            "creator": None,
+            "format": None,
+            "colors": [],
+            "created_at": None,
+            "updated_at": None,
+            "deck_url": None,
+            "cards": [] #Most important part
+        }
+
+        # Extract deck ID from the canonical URL.
+        canonical = soup.find("link", rel="canonical")
+
+        if canonical and canonical.get("href"):
+            match = self.DECK_ID_PATTERN.search(
+                canonical["href"]
+            )
+
+            if match:
+                deck_data["deck_id"] = match.group(1)
+                deck_data["deck_url"] = canonical["href"]
+
+        # Extract page title.
+        if soup.title:
+            deck_data["deck_name"] = soup.title.get_text(
+                strip=True
+            )
+
+        # Extract JSON-LD metadata if available.
+        for script in soup.find_all( "script", type="application/ld+json" ):
+            try:
+                metadata = json.loads(script.string or script.get_text())
+
+                if isinstance(metadata, dict):
+                    if metadata.get("name"):
+                        deck_data["deck_name"] = metadata["name"]
+
+                    if metadata.get("author"):
+                        author = metadata["author"]
+
+                        if isinstance(author, dict):
+                            deck_data["creator"] = author.get("name")
+
+            except (json.JSONDecodeError, TypeError):
+                self.logger.debug(
+                    "Could not parse JSON-LD metadata."
+                )
+
+        return deck_data
+
     

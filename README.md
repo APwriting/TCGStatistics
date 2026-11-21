@@ -11,12 +11,13 @@ a flexible foundation for statistical analysis across different TCGs.
 
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![R](https://img.shields.io/badge/R-4.3.1-276DC3?logo=r&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-Database-4479A1?logo=databricks&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)
 <!-- 
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-1.37.1-326CE5?logo=kubernetes&logoColor=white)
 ![Google Docs AI](https://img.shields.io/badge/Google_Docs-Gemini_AI-4285F4?logo=googledocs&logoColor=white)
 -->
-![SQL](https://img.shields.io/badge/SQL-Database-4479A1?logo=databricks&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)
+
 
 > [!NOTE]
 > This is a learning project, but the data is also used for another personal writing project.
@@ -39,7 +40,7 @@ The purpose of this repository is to make the calculations and statistics I do f
 
 An example is looking at statistics on lands in hand with different land counts in the deck:
 
-<img src="Plots/Chapter_4_4__exactALLland_plot__2026-07-27.png" alt="Chapter 4.4", width="500">
+<img src="Plots/Chapter_4_4__exactALLland_plot__2026-07-27.png" alt="Chapter 4.4" width="500">
 
 Example: Land distribution in opening hands 
 

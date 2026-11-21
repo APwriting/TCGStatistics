@@ -34,3 +34,11 @@ class DataProcessor:
                 raise ValueError(f"Missing required field: {field}")
 
         return True
+    
+    def process(self, raw_data: dict[str, Any]) -> dict[str, Any]:
+        """Run the complete processing pipeline."""
+
+        cleaned_data = self.clean_data(raw_data)
+        self.validate_data(cleaned_data)
+
+        return cleaned_data

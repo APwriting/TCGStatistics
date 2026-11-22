@@ -11,7 +11,17 @@ library(geomtextpath);
 #Own Libraries
 library(AnaMTG);
 
-
+#Load local library
+current_wd = getwd();
+script_wd = dirname(rstudioapi::getSourceEditorContext()$path);
+setwd( script_wd );
+if(!exists("foo", mode="function")){
+  
+  source("000_Functions_for_analysis_MTG_Commander.R");
+}else{
+  stop("Please make sure that script 000_Functions_for_analysis_MTG_Commander.R is downloaded form the repository!");
+}
+setwd(current_wd);
 
 
 #Plot1

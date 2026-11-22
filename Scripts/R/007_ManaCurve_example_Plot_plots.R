@@ -15,10 +15,6 @@ library(jsonlite)
 library(AnaMTG);
 
 
-#Load data in data frame from csv
-#hitmonkey.df <- read.csv("Data/001_Example_decklist_Hitmonkey/hitmonkey_example_deck.csv",
-#                         sep = ",");
-
 #Verify extra layer quotes from archideck export
 #By changing the variable below to a variable given by call of the script, one can make an automatic script for mana curves of different decks
 commander_csv_export = "Data/001_Example_decklist_Hitmonkey/hitmonkey_example_deck.csv";

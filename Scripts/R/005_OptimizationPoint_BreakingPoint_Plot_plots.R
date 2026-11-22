@@ -12,6 +12,19 @@ library(geomtextpath);
 library(AnaMTG);
 
 
+#Load local library
+current_wd = getwd();
+script_wd = dirname(rstudioapi::getSourceEditorContext()$path);
+setwd( script_wd );
+if(!exists("foo", mode="function")){
+  
+  source("000_Functions_for_analysis_MTG_Commander.R");
+}else{
+  stop("Please make sure that script 000_Functions_for_analysis_MTG_Commander.R is downloaded form the repository!");
+}
+setwd(current_wd);
+
+
 #Data creation
 #Plot1
 data.exact1 <- run_exact_land_base_test(exactX = 1, max_number_in_deck = 20, min_number_in_deck = 1,

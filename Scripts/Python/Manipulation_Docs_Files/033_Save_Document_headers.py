@@ -20,7 +20,6 @@ SCOPES = [
 
 
 def main():
-    #############
     #Load here the path to the credentials
     cred_path = ""
     All_path = dict()
@@ -39,7 +38,7 @@ def main():
     cred_paths = All_path["AP_Access"]
 
     TABS = open( "Exisitng_tabs_for_each_document.txt", "w")
-    print( "Doc_name\ttabID\tTab_title\tTav_Index\tHeader_level\tHeader_title\tStart\tEnd\theader_number\tHeader_block_number", file=TABS)
+    print( "Doc_ID\ttabID\tTab_title\tTab_index\tHeader_level\tHeader_title\tStart\tEnd\tHeader_numbering\tHeader_tab_block_number", file=TABS)
     for DOCS_ID in Documents:
         print( f"Looking at {DOCS_ID} now")
         cred_paths = All_path[DOCS_ID]

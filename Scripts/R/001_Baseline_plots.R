@@ -7,20 +7,34 @@ library(cowplot);
 theme_set(theme_cowplot());
 library(ggpubr);
 
-#Own Libraries
-library(AnaMTG);
+# Save current working directory
+current_wd <- getwd()
 
-#Load local library
-current_wd = getwd();
-script_wd = dirname(rstudioapi::getSourceEditorContext()$path);
-setwd( script_wd );
-if(!exists("foo", mode="function")){
+tryCatch({
+  # Own Libraries
+  library(AnaMTG)
   
- source("000_Functions_for_analysis_MTG_Commander.R");
-}else{
-  stop("Please make sure that script 000_Functions_for_analysis_MTG_Commander.R is downloaded form the repository!");
-}
-setwd(current_wd);
+}, error = function(e) {
+  
+  message("Could not load AnaMTG package. Trying to load local source file...")
+  
+  script_wd <- dirname(rstudioapi::getSourceEditorContext()$path)
+  setwd(script_wd)
+  
+  source_file <- "000_Functions_for_analysis_MTG_Commander.R"
+  
+  if (file.exists(source_file)) {
+    source(source_file)
+  } else {
+    stop(paste(
+      "Could not load AnaMTG or find the local source file:",
+      source_file
+    ))
+  }
+  
+}, finally = {
+  setwd(current_wd)
+})
 # Generating or loading plot data
 
 data.df = data()

@@ -3,8 +3,8 @@ import logging
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from database.base import Base
-from database.models import Deck
+#from database.base import Base
+#from database.models import Deck
 from config import DATABASE_URL
 
 #TODO: Need to define Base and Deck models.

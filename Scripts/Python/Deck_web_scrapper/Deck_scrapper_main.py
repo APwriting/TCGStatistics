@@ -1,13 +1,14 @@
 #Scrapper to add deck data for certain
 
 import logging
+import sys
 
 from config import BASE_URLS, HEADERS
 
 from scraper.request_handler import RequestHandler
 from scraper.parser import HTMLParser
-from processing.cleaning import DataProcessor
-from database.database_handler import DatabaseHandler
+from scraper.cleaning import DataProcessor
+#from scraper.database_handler import DatabaseHandler
 
 from urllib.parse import urlencode
 
@@ -53,30 +54,39 @@ def main():
 
         parser = HTMLParser()
         processor = DataProcessor()
-        database = DatabaseHandler()
+        #database = DatabaseHandler()
 
         # 2. Request website
         logger.info("Requesting website")
 
         #Start with Archideckt only.
-        html = request_handler.get(BASE_URLS["archideckt"])
+        html = request_handler.get(BASE_URLS["archidekt"])
 
         # 3. Parse website
         logger.info("Parsing website")
 
-        raw_data = parser.parse(html)
+        print(html)
+        #print(html.text)   #raw text
+  
+
+        raw_data = parser.parse_deck_page(html.text)
+        print(type(raw_data))
 
         # 4. Process extracted data
         logger.info("Processing data")
 
-        clean_data = processor.clean(raw_data)
-
+        clean_data = processor.clean_data(raw_data)
+        print(clean_data)
+        print("\n\n\n")
+        logger.info("Scraping completed successfully")
+        return 1
+        sys.exit(0)
         # 5. Store data
         logger.info("Storing data")
 
         database.insert_data(clean_data)
 
-        logger.info("Scraping completed successfully")
+        
 
     except Exception:
         logger.exception("Scraping failed")

@@ -45,8 +45,8 @@ class HTMLParser:
             return []
 
         soup = BeautifulSoup(html, "html.parser")
-
-        return self.parse_search_results(soup)
+        return soup
+        #return self.parse_search_results(soup)
 
     def parse_search_results(self, soup: BeautifulSoup) -> list[dict]:
         """

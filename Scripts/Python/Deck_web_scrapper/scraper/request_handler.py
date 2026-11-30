@@ -2,6 +2,8 @@
 import logging
 import requests
 
+from pathlib import Path
+
 #Class for deck web scrapper focused on archideckt and Moxfield
 #Handles getting URL data
 #And closing
@@ -36,6 +38,8 @@ class RequestHandler:
                 response.status_code
             )
 
+            self.save_html_temp(response.text, filename="deck_scrapper_data.tmp")
+
             return response
 
         except requests.RequestException:
@@ -43,6 +47,29 @@ class RequestHandler:
             self.logger.exception(
                 "Request failed: %s",
                 url
+            )
+
+            raise
+
+
+    def save_html_temp(self, html, filename="deck_scrapper_data.tmp"):
+        """
+        Save downloaded HTML data to a temporary debugging file.
+        """
+
+        try:
+            Path(filename).write_text(
+                html,
+                encoding="utf-8"
+            )
+
+            self.logger.info("HTML data saved to %s", filename)
+
+        except OSError:
+
+            self.logger.exception(
+                "Failed to save HTML data to %s",
+                filename
             )
 
             raise

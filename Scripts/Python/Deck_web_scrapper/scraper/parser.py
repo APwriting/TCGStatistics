@@ -502,6 +502,8 @@ class HTMLParser:
         return deck_data
 
 
+
+
 ##
 #Old HTML Parser to compare results
 class HTMLParser_old:

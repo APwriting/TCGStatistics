@@ -65,12 +65,15 @@ def main():
         # 3. Parse website
         logger.info("Parsing website")
 
-        print(html)
+        #print(html)
         #print(html.text)   #raw text
   
 
         raw_data = parser.parse_deck_page(html.text)
         print(type(raw_data))
+        print_deck_summary(deck_data = raw_data)
+        sys.exit()
+
 
         # 4. Process extracted data
         logger.info("Processing data")
@@ -91,6 +94,30 @@ def main():
     except Exception:
         logger.exception("Scraping failed")
         raise
+
+
+def print_deck_summary(deck_data: dict) -> None:
+    """Print the main metadata of a parsed deck."""
+
+    metadata = deck_data.get("metadata", {})
+
+    print("\n" + "=" * 60)
+    print(f"DECK: {metadata.get('name', 'Unknown')}")
+    print("=" * 60)
+
+    print(f"Deck ID:        {metadata.get('deck_id')}")
+    print(f"Creator:        {metadata.get('creator')}")
+    print(f"Format:         {metadata.get('format')}")
+    print(f"Commander:      {metadata.get('commander')}")
+    print(f"Color Identity: {metadata.get('color_identity')}")
+    print(f"Description:    {metadata.get('description')}")
+
+    print("-" * 60)
+    print(f"Card entries:   {deck_data.get('card_entries', 0)}")
+    print(f"Total quantity: {deck_data.get('total_cards', 0)}")
+    print(f"Categories:     {len(metadata.get('categories', {}))}")
+
+    print("=" * 60)
 
 
 if __name__ == "__main__":

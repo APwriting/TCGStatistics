@@ -69,7 +69,7 @@ def main():
         #print(html.text)   #raw text
   
 
-        raw_data = parser.parse_deck_page(html.text)
+        raw_data = parser.parse_deck_page(html.text, debug=True)
         print(type(raw_data))
         print_deck(deck_data = raw_data)
         sys.exit()

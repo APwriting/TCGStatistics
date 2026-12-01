@@ -445,7 +445,7 @@ class HTMLParser:
     # Main deck page parser
     # ---------------------------------------------------------
 
-    def parse_deck_page(self, html: str) -> dict:
+    def parse_deck_page(self, html: str, debug: bool = False) -> dict:
         """
         Extract all available information from an
         individual Archidekt deck page.
@@ -460,11 +460,24 @@ class HTMLParser:
 
         soup = self.parse(html)
 
+        if debug:
+            DEBUG = open("parser_debug.tmp","w", encoding="utf-8")
+
         next_data = self._extract_next_data(soup)
-
+        if debug:
+            print(next_data, file = DEBUG)
+            print("Printed next_data element\n\n---------------------------------------------------------------------------------------\n\n\n", file =DEBUG)
+        
+        #from Archidekt data
         redux = self._extract_redux_data(next_data)
-
+        if debug:
+            print(redux, file = DEBUG)
+            print("Printed redux element\n\n---------------------------------------------------------------------------------------\n\n\n", file =DEBUG)
         deck = redux.get("deck", {})
+        if debug:
+            print(deck, file = DEBUG)
+            print("Printed deck element\n\n---------------------------------------------------------------------------------------\n\n\n", file =DEBUG)
+
 
         if not deck:
             self.logger.warning(

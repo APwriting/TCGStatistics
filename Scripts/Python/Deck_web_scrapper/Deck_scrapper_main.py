@@ -71,7 +71,7 @@ def main():
 
         raw_data = parser.parse_deck_page(html.text)
         print(type(raw_data))
-        print_deck_summary(deck_data = raw_data)
+        print_deck(deck_data = raw_data)
         sys.exit()
 
 
@@ -119,6 +119,41 @@ def print_deck_summary(deck_data: dict) -> None:
 
     print("=" * 60)
 
+
+
+def print_deck_cards(deck_data: dict) -> None:
+    """Print all cards in a parsed deck."""
+
+    cards = deck_data.get("cards", [])
+
+    print("\n" + "=" * 100)
+    print(f"{'QUANTITY':<10} {'CARD NAME':<35} {'CMC':<8} {'TYPE':<20} {'CATEGORIES'}")
+    print("-" * 100)
+
+    for card in sorted(cards, key=lambda x: x.get("name", "").lower()):
+
+        quantity = card.get("quantity", 0)
+        name = card.get("name", "Unknown")
+        cmc = card.get("cmc", "-")
+        card_type = card.get("type_category") or ", ".join(card.get("types", []))
+        categories = ", ".join(card.get("categories", []))
+
+        print(
+            f"{quantity:<10} "
+            f"{name:<35} "
+            f"{str(cmc):<8} "
+            f"{card_type:<20} "
+            f"{categories}"
+        )
+
+    print("=" * 100)
+
+
+def print_deck(deck_data: dict) -> None:
+    """Print the complete parsed deck."""
+
+    print_deck_summary(deck_data)
+    print_deck_cards(deck_data)
 
 if __name__ == "__main__":
     main()

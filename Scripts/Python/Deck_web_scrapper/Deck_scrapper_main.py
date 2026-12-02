@@ -98,26 +98,24 @@ def main():
 
 def print_deck_summary(deck_data: dict) -> None:
     """Print the main metadata of a parsed deck."""
-
-    metadata = deck_data.get("metadata", {})
-
-    print("\n" + "=" * 60)
-    print(f"DECK: {metadata.get('name', 'Unknown')}")
+    print("=" * 60)
+    print(f"DECK: {deck_data.get('deck_name', 'Unknown')}")
     print("=" * 60)
 
-    print(f"Deck ID:        {metadata.get('deck_id')}")
-    print(f"Creator:        {metadata.get('creator')}")
-    print(f"Format:         {metadata.get('format')}")
-    print(f"Commander:      {metadata.get('commander')}")
-    print(f"Color Identity: {metadata.get('color_identity')}")
-    print(f"Description:    {metadata.get('description')}")
+    print(f"Deck ID:        {deck_data.get('deck_id')}")
+    print(f"Creator:        {deck_data.get('creator')}")
+    print(f"Format:         {deck_data.get('format')}")
+    print(f"Commander:      {deck_data.get('commander')}")
+    print(f"Color Identity: {deck_data.get('colors')}")
+    print(f"Description:    {deck_data.get('description')}")
 
     print("-" * 60)
     print(f"Card entries:   {deck_data.get('card_entries', 0)}")
     print(f"Total quantity: {deck_data.get('total_cards', 0)}")
-    print(f"Categories:     {len(metadata.get('categories', {}))}")
-
+    print(f"Categories:     {len(deck_data.get('categories', []))}")
     print("=" * 60)
+    return 1
+
 
 
 

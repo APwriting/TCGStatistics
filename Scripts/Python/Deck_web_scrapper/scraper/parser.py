@@ -441,6 +441,60 @@ class HTMLParser:
 
         return cards
 
+
+    def _sort_deck_sections(self, deck_data):
+        """
+        Separate parsed deck cards into main deck, sideboard and maybeboard.
+
+        Parameters
+        ----------
+        cards : list[dict]
+            List of parsed card dictionaries. Each dictionary must contain
+            a 'categories' field (string or list of strings).
+            sorts deck_data into main, side and maybe board INPLACE.
+        Returns
+        -------
+        dict
+            Dictionary containing main_deck, sideboard and maybeboard.
+        """
+        cards = deck_data["cards"]
+        deck_sections = {
+            "main_deck": [],
+            "sideboard": [],
+            "maybeboard": []
+        }
+
+        for card in cards:
+
+            categories = card.get("categories", [])
+
+            # Support both strings and lists
+            if isinstance(categories, str):
+                categories = categories.split(",")
+
+            categories = {
+                category.strip().lower()
+                for category in categories
+            }
+
+            # Classify card
+            if "maybeboard" in categories:
+                deck_sections["maybeboard"].append(card)
+
+            elif "sideboard" in categories:
+                deck_sections["sideboard"].append(card)
+
+            else:
+                deck_sections["main_deck"].append(card)
+
+        deck_data["cards"] = deck_sections["main_deck"]
+        deck_data["sideboard"] = deck_sections["sideboard"]
+        deck_data["maybeboard"] =deck_sections["maybeboard"]
+
+        return deck_sections
+
+
+
     # ---------------------------------------------------------
     # Main deck page parser
     # ---------------------------------------------------------
@@ -494,6 +548,8 @@ class HTMLParser:
         # Extract individual cards
         deck_data["cards"] = self._extract_cards(deck)
 
+        self._sort_deck_sections(deck_data)
+
         # Calculate total card entries and quantities
         deck_data["card_entries"] = len(
             deck_data["cards"]
@@ -513,6 +569,7 @@ class HTMLParser:
         )
 
         return deck_data
+
 
 
 

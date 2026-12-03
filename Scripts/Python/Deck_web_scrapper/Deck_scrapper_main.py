@@ -27,6 +27,7 @@ def build_search_url(base_url, search_term):
 #Write Scrapper
 #Write Processing
 #Write Database sub script
+#TO SORTING MAYBEBOARD AND SIDEBOARD
 
 
 #Fine tuned control over log data.
